@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>TrueBook - Login</title>
+	  <link rel="stylesheet" th:href="@{/css/signup.css}"> 
+</head>
+<body>
+
+    <div class="container">
+        <h1>TrueBook</h1>
+        <h2>Login</h2>
+		<div th:if="${error}" class="error">
+		    <p th:text="${error}"></p>
+		</div>
+        <form th:action="@{/login}" th:object="${user}" method="post">
+
+            <input type="text"
+                   th:field="*{username}"
+                   placeholder="Enter Username">
+
+            <input type="password"
+                   th:field="*{password}"
+                   placeholder="Enter Password">
+
+            <button type="submit">Sign Up</button>
+
+        </form>
+    </div>
+
+</body>
+</html>

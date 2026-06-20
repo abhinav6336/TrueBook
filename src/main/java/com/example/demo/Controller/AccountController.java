@@ -1,11 +1,13 @@
 package com.example.demo.Controller;
 
+import org.hibernate.boot.model.convert.spi.JpaAttributeConverterCreationContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -33,5 +35,20 @@ public class AccountController {
 		}
 		accrec.saveUser(user);
 		return "home";
+	}
+	@GetMapping("/login")
+	public String showLogin(Model model) {
+		model.addAttribute("user",new Users());
+		return "login";
+	}
+	@PostMapping("/login")
+	public String login(@ModelAttribute Users user, Model model) {
+		if(accrec.login(user)!=null){
+			return "home";
+		}
+		else {
+			model.addAttribute("user",new Users());
+			return "login";
+		}
 	}
 }
