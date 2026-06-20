@@ -1,5 +1,66 @@
-<html xmlns:th="http://thymeleaf.org">
-	<body>
-		<h1> this is home page</h1>
-	</body>
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>TrueBook - Home</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">TrueBook</div>
+
+    <div class="nav-right">
+        <span class="user"
+              th:text="${session.user.username}"></span>
+
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</header>
+
+<!-- MAIN -->
+<div class="container">
+
+    <!-- WELCOME -->
+    <div class="card welcome">
+        <h2>Welcome back 👋</h2>
+        <p>Share your thoughts with the world.</p>
+    </div>
+
+    <!-- CREATE POST -->
+    <div class="card">
+        <h3>Create Post</h3>
+
+        <form action="/post/create" method="post">
+            <input type="text" name="title" placeholder="Title" class="input">
+
+            <textarea name="content"
+                      placeholder="Write something..."
+                      class="input textarea"></textarea>
+
+            <button type="submit" class="btn">Publish</button>
+        </form>
+    </div>
+
+    <!-- FEED -->
+    <div class="card">
+        <h3>Feed</h3>
+
+        <!-- Sample Post -->
+        <div class="post">
+            <div class="post-title">My First Thought</div>
+            <div class="post-content">
+                This is where posts will appear.
+            </div>
+            <div class="post-meta">
+                posted by admin
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
 </html>
