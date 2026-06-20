@@ -22,4 +22,12 @@ public class AccountService {
 		if(temp!=null)return true;
 		else return false;
 	}
+	public Users login(Users user) {
+		Users current = userrec.findByUsername(user.getUsername());
+		if(current==null) return null;
+		if(encoder.matches(user.getPassword(),current.getPassword())) {
+				return current;
+		}
+		return null;
+	}
 }
