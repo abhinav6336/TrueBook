@@ -13,7 +13,7 @@
 
     <div class="nav-right">
         <span class="user"
-              th:text="${session.user.username}"></span>
+              th:text="${session.user != null ? session.user.username : 'Guest'}"></span>
 
         <a href="/logout" class="logout-btn">Logout</a>
     </div>
@@ -33,13 +33,16 @@
         <h3>Create Post</h3>
 
         <form action="/post/create" method="post">
-            <input type="text" name="title" placeholder="Title" class="input">
+
+            <input type="text" name="title"
+                   placeholder="Title"
+                   class="input">
 
             <textarea name="content"
                       placeholder="Write something..."
                       class="input textarea"></textarea>
 
-            <button type="submit" class="btn">Publish</button>
+            <button type="submit" class="btn">Post</button>
         </form>
     </div>
 
@@ -47,15 +50,30 @@
     <div class="card">
         <h3>Feed</h3>
 
-        <!-- Sample Post -->
-        <div class="post">
-            <div class="post-title">My First Thought</div>
-            <div class="post-content">
-                This is where posts will appear.
-            </div>
-            <div class="post-meta">
-                posted by admin
-            </div>
+        <div th:if="${posts == null || #lists.isEmpty(posts)}">
+            <p>No posts yet. Be the first to write something ✨</p>
+        </div>
+
+        <!-- CLICKABLE POSTS -->
+        <div th:each="post : ${posts}" class="post">
+
+            <a th:href="@{'/post/' + ${post.postId}}"
+               style="text-decoration:none; color:inherit; display:block;">
+
+                <div class="post-title"
+                     th:text="${post.title}">
+                </div>
+
+                <div class="post-content"
+                     th:text="${post.content}">
+                </div>
+
+                <div class="post-meta">
+                    posted by <span th:text="${post.username}"></span>
+                </div>
+
+            </a>
+
         </div>
 
     </div>

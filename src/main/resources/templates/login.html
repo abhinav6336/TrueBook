@@ -11,6 +11,10 @@
         <h2>Login</h2>
 		<div th:if="${error}" class="error">
 		    <p th:text="${error}"></p>
+		    <p>
+    To create a new account click on
+    <a th:href="@{/signup}">Sign Up</a>
+</p>
 		</div>
         <form th:action="@{/login}" th:object="${user}" method="post">
 
@@ -22,7 +26,7 @@
                    th:field="*{password}"
                    placeholder="Enter Password">
 
-            <button type="submit">Sign Up</button>
+            <button type="submit">Login</button>
 
         </form>
     </div>

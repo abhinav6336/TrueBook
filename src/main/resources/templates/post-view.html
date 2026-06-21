@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Post</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card post">
+
+        <h1 th:text="${post.title}"></h1>
+
+        <p th:text="${post.content}" style="font-size:18px; line-height:1.6;"></p>
+
+        <hr>
+
+        <div class="post-meta">
+            posted by <b th:text="${post.user.username}"></b>
+            on <span th:text="${post.createdDate}"></span>
+        </div>
+
+    </div>
+
+    <a href="/home">← Back to feed</a>
+
+</div>
+
+</body>
+</html>

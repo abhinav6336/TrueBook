@@ -35,6 +35,7 @@ public class AccountController {
 		model.addAttribute("error","Username already exists");
 		return "signup";
 		}
+		model.addAttribute("user", user);
 		accrec.saveUser(user);
 		return "home";
 	}

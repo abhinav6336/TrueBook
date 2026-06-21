@@ -11,6 +11,10 @@
         <h2>Create Account</h2>
 		<div th:if="${error}" class="error">
 		    <p th:text="${error}"></p>
+			<p>
+			    To log in click on
+			    <a th:href="@{/login}">Login</a>
+			</p>
 		</div>
         <form th:action="@{/signup}" th:object="${user}" method="post">
 
