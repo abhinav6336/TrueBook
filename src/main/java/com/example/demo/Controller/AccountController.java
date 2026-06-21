@@ -15,6 +15,8 @@ import com.example.demo.Entity.Users;
 import com.example.demo.Repository.UsersRepository;
 import com.example.demo.Service.AccountService;
 
+import jakarta.servlet.http.HttpSession;
+
 
 @Controller
 public class AccountController {
@@ -33,6 +35,7 @@ public class AccountController {
 		model.addAttribute("error","Username already exists");
 		return "signup";
 		}
+		model.addAttribute("user", user);
 		accrec.saveUser(user);
 		return "home";
 	}
@@ -42,13 +45,21 @@ public class AccountController {
 		return "login";
 	}
 	@PostMapping("/login")
-	public String login(@ModelAttribute Users user, Model model) {
-		if(accrec.login(user)!=null){
-			return "home";
+	public String login(@ModelAttribute Users user,HttpSession session ,  Model model) {
+		Users loggedUser = accrec.login(user);
+		if(loggedUser!=null){
+			session.setAttribute("user",loggedUser);
+			return "redirect:/home";
 		}
 		else {
 			model.addAttribute("user",new Users());
+			model.addAttribute("error","Invalid username or password");
 			return "login";
 		}
+	}
+	@GetMapping("/logout")
+	public String logout(HttpSession session) {
+		session.invalidate();
+		return "redirect:/login";
 	}
 }
