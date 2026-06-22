@@ -8,14 +8,14 @@ body{
     align-items:center;
 
     font-family:Arial, Helvetica, sans-serif;
-    background-color:#f5f7fa;
+    background-image: url("/images/wall2.jpg");
 }
 
 .container{
     width:350px;
     padding:30px;
 
-    background-color:white;
+    background-color:#ffeddf;
     border-radius:12px;
 
     text-align:center;

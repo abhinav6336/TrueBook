@@ -24,9 +24,9 @@ public class PostController {
     public String createPost(@RequestParam String title,
                              @RequestParam String content,
                              HttpSession session) {
-
+        
         Users user = (Users) session.getAttribute("user");
-
+      
         if (user == null) {
             return "redirect:/login";
         }

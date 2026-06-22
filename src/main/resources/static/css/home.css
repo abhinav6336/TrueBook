@@ -1,7 +1,7 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f7f7f7;
+    background-image:url("/images/wall2.jpg");
     color: #222;
 }
 
@@ -48,7 +48,7 @@ body {
 
 /* CARDS */
 .card {
-    background: white;
+	background-color: #ffeddf;
     padding: 20px;
     margin-bottom: 20px;
     border-radius: 10px;
@@ -58,6 +58,7 @@ body {
 /* WELCOME CARD */
 .welcome {
     border-left: 6px solid #f4c430; /* yellow accent */
+	background-color: #ffeddf;
 }
 
 /* INPUTS */
@@ -94,6 +95,7 @@ body {
 .post {
     border-top: 1px solid #eee;
     padding: 10px 0;
+	background-color: #ffeddf;
 }
 
 .post-title {

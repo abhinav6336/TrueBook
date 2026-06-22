@@ -26,4 +26,8 @@ public class HomeController {
 
         return "home";
     }
+    @GetMapping("/")
+    public String def(HttpSession session, Model model) {
+    	return "redirect:/home";
+    }
 }
